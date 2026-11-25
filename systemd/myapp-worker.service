@@ -1,0 +1,13 @@
+[Unit]
+Description=myapp background worker
+After=myapp-web.service
+Wants=myapp-web.service
+
+[Service]
+User=appsvc
+ExecStart=/usr/bin/python3 /opt/myapp/worker.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

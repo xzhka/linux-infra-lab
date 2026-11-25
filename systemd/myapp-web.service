@@ -1,0 +1,12 @@
+[Unit]
+Description=myapp HTTP app
+After=network.target
+
+[Service]
+User=appsvc
+ExecStart=/usr/bin/python3 /opt/myapp/app.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

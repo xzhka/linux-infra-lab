@@ -1,0 +1,9 @@
+## sshd effective settings
+permitrootlogin no
+passwordauthentication no
+allowusers alice
+allowusers artem
+## accounts
+uid=1001(alice) gid=1002(alice) groups=1002(alice),1001(ops)
+uid=999(appsvc) gid=986(appsvc) groups=986(appsvc)
+drwxr-x--- 2 appsvc ops 4096 Nov 24 21:50 /var/log/myapp
