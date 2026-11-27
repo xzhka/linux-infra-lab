@@ -1,0 +1,18 @@
+groups:
+  - name: lab
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 30s
+        annotations:
+          summary: "{{ $labels.job }} is not responding"
+      - alert: HighCPU
+        expr: 100 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100 > 80
+        for: 1m
+        annotations:
+          summary: "CPU above 80% for 1 minute"
+      - alert: LowDiskSpace
+        expr: node_filesystem_avail_bytes{mountpoint=~"/|/mnt/testdisk"} / node_filesystem_size_bytes{mountpoint=~"/|/mnt/testdisk"} * 100 < 15
+        for: 1m
+        annotations:
+          summary: "Less than 15% free on {{ $labels.mountpoint }}"
