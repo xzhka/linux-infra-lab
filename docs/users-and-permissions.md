@@ -1,10 +1,23 @@
 # Users and permissions
 
-| Account | Type | Purpose | Why |
-|---|---|---|---|
-| artem | admin | administration via sudo | Only account with sudo; day-to-day work |
-| alice | regular user | can log in, read app logs, no sudo | Least privilege for a normal operator |
-| appsvc | service account | runs the HTTP app and worker, no login | A compromised service can't log in or touch other users' files |
-| ops | group | read access to /var/log/myapp | Grant log access to a group, not to individuals |
+| Account | Type | Shell | Purpose | Why |
+|---|---|---|---|---|
+| artem | admin | bash | administration with sudo | the only account with sudo |
+| alice | regular user | bash | SSH login, reads app logs | least privilege, no sudo |
+| appsvc | service account | nologin | runs myapp-web and myapp-worker | a compromised service cannot log in or use sudo |
+| ops | group | n/a | read access to app logs | access by group, not per person |
 
-`/var/log/myapp`: owner `appsvc` (rwx), group `ops` (r-x), others none (mode 750).
+| Path | Owner:Group | Mode | Effect |
+|---|---|---|---|
+| /var/log/myapp | appsvc:ops | 750 | appsvc writes, ops reads, others denied |
+| /opt/myapp | root:root | 755 | service reads its code but cannot modify it |
+
+## Verification
+- `sudo -u alice ls /var/log/myapp`: allowed
+- `sudo -u alice touch /var/log/myapp/x.log`: denied (read-only)
+- `sudo -u nobody ls /var/log/myapp`: denied
+
+## Issue found during setup
+alice was denied. `id alice` showed correct group membership, but `ls -ld` showed the
+directory owned by root:root, so alice matched "others". Fixed with `chown appsvc:ops`.
+Lesson: read owner, group and mode together.
