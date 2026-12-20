@@ -249,3 +249,4 @@ The web server lab setup is described in [its section](#web-server-lab-virtualbo
 - A running web server does not mean a working site: check every link of the chain (Nginx, PHP-FPM, MariaDB).
 - "Connection refused" (nothing listening) and "timed out" (traffic dropped) point to different causes.
 - Test from outside the server as well: a request from the machine to itself skips the firewall path.
+_Last updated: 2026-12-20_
