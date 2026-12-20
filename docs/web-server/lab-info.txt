@@ -1,0 +1,37 @@
+Distributor ID:	Ubuntu
+Description:	Ubuntu 26.04.1 LTS
+Release:	26.04
+Codename:	resolute
+nginx version: nginx/1.28.3 (Ubuntu)
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+mariadb from 11.8.6-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+enabled
+enabled
+enabled
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                   # SSH
+80/tcp                     ALLOW IN    Anywhere                   # HTTP
+22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH
+80/tcp (v6)                ALLOW IN    Anywhere (v6)              # HTTP
+
+pubkeyauthentication yes
+passwordauthentication no
+pubkeyauthoptions none
+Netid State  Recv-Q Send-Q       Local Address:Port Peer Address:PortProcess                                                                         
+udp   UNCONN 0      0               127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=588,fd=18))                                      
+udp   UNCONN 0      0            127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=588,fd=16))                                      
+udp   UNCONN 0      0      192.168.0.74%enp0s3:68        0.0.0.0:*    users:(("systemd-network",pid=964,fd=35))                                      
+udp   UNCONN 0      0                127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1161,fd=4))                                              
+udp   UNCONN 0      0                    [::1]:323          [::]:*    users:(("chronyd",pid=1161,fd=5))                                              
+tcp   LISTEN 0      4096               0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1670,fd=3),("systemd",pid=1,fd=108))                        
+tcp   LISTEN 0      511                0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=1396,fd=5),("nginx",pid=1395,fd=5),("nginx",pid=1390,fd=5))
+tcp   LISTEN 0      80               127.0.0.1:3306      0.0.0.0:*    users:(("mariadbd",pid=1257,fd=40))                                            
+tcp   LISTEN 0      4096            127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=588,fd=19))                                      
+tcp   LISTEN 0      4096         127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=588,fd=17))                                      
+tcp   LISTEN 0      4096                  [::]:22           [::]:*    users:(("sshd",pid=1670,fd=4),("systemd",pid=1,fd=109))                        
